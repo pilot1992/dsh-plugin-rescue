@@ -1,0 +1,45 @@
+# One Host row: three agent tools and two watchers (a `tools/change` schema scan
+# and an `agent/request-error` rescue). There is no browser half.
+#
+# Every knob lives in this config. To change one, override the same field in your
+# own cordis.patch.yml — an override with the same id replaces the whole config,
+# so repeat every field you want to keep.
+- insert:
+    - id: plugin-rescue
+      name: dsh-plugin-rescue
+      config:
+        # Master switch: false keeps the tools registered but turns every watcher off.
+        enabled: true
+        # Validate every tool's parameters whenever the tool set changes.
+        scanTools: true
+        # Report-only by default: a structurally invalid schema is recorded, never
+        # used to disable someone else's plugin. Set true to quarantine automatically
+        # (still bounded by the hourly cap, the repair cooldown and the never-disable
+        # list). The heal path below still acts after a request has already failed.
+        quarantineOnDetect: false
+        # After a model request failed: locate the culprit from the error text and disable it.
+        healOnRequestError: true
+        # Deny the broken tool for the affected Agent only; the denial is lifted when
+        # the plugin recovers.
+        denyForAgent: true
+        # Open a fresh session that owns the fix.
+        openRepairSession: true
+        # Queue one follow-up turn after the conversation was healed.
+        autoContinue: true
+        # Output language: bilingual (English first, Chinese underneath) | en | zh.
+        # Applies to the repair brief, the prompt notice and tool output.
+        language: bilingual
+        # Packages that are never quarantined. The 16 framework packages are always
+        # included; anything listed here is merged in, not substituted.
+        # neverDisable:
+        #   - my-own-plugin
+        # Stay quiet this long after activation so boot churn settles first.
+        startupGraceMs: 45000
+        # Periodic re-scan so a schema that appeared during the grace period is still caught.
+        scanIntervalMs: 60000
+        # One repair session per plugin within this window.
+        repairCooldownMs: 1800000
+        # Global brake: at most this many automatic quarantines per hour.
+        maxQuarantinesPerHour: 4
+        # Automatic recoveries allowed in one conversation.
+        maxRecoveriesPerSession: 2

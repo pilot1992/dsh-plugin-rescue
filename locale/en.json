@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Plugin rescue",
+    "description": "One plugin with a malformed tool schema can make every model request fail, so the conversation stops working entirely. This plugin watches tool parameters, finds the plugin that broke the schema, and reports it with the exact field and the file:line — it disables nothing unless auto-quarantine is switched on. When a request has already failed it heals the conversation and opens a separate session with the provider error and the source location; one tool call then restores the plugin and re-checks it.",
+    "detail": "docs/DETAIL.md"
+  }
+}

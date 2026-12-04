@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Plugin rescue">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f6feb"/>
+      <stop offset="1" stop-color="#0b3d91"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="15.5" fill="none" stroke="#9ecbff" stroke-width="3.4" opacity="0.55"/>
+  <g fill="#ffffff">
+    <circle cx="32" cy="18.6" r="3.1"/>
+    <circle cx="32" cy="45.4" r="3.1"/>
+    <circle cx="18.6" cy="32" r="3.1"/>
+    <circle cx="45.4" cy="32" r="3.1"/>
+  </g>
+  <path d="M24.9 24.9h4.6v2.9h-4.6zM34.5 36.2h4.6v2.9h-4.6z" fill="#9ecbff" opacity="0.9"/>
+  <path d="M36.9 25.6a6.2 6.2 0 0 1 7.4-7.4 6.2 6.2 0 0 1-7.4 7.4z" fill="#ffd66b"/>
+  <path d="M27.1 38.4a6.2 6.2 0 0 1-7.4 7.4 6.2 6.2 0 0 1 7.4-7.4z" fill="#ffd66b"/>
+</svg>
