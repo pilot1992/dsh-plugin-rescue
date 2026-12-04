@@ -1,5 +1,7 @@
 # dsh-plugin-rescue
 
+English | [简体中文](README.zh-CN.md)
+
 Finds the installed plugin whose malformed tool schema is making **every** model request fail, says which plugin it is and where the registration lives, and — once you turn auto-quarantine on — quarantines it, heals the conversation that broke, and opens a separate session that owns the fix.
 
 - Inspects the `parameters` schema of every registered tool on `tools/change` and every 60 s, and sorts violations into 15 "certainly invalid" kinds (any JSON Schema validator rejects them) and a separate "suspect" list.
@@ -176,7 +178,7 @@ lib/i18n.js         English/Chinese/bilingual rendering
 
 `lib/schema.js` is deliberately free of Host imports — it is the part worth reusing in a CI lint for plugin authors.
 
-The plugin's detail document (the same page DSH shows in **Plugins**) is [`docs/DETAIL.md`](docs/DETAIL.md).
+The plugin's detail document (the same page DSH shows in **Plugins**) is [`docs/DETAIL.md`](docs/DETAIL.md) — currently written in Simplified Chinese.
 
 ## Development
 
