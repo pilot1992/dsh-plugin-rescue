@@ -41,7 +41,7 @@ ctx.tools.register({
 
 1. 从本地 checkout 安装，用插件管理工具：
 
-   ```
+   ```text
    plugin_manager  action: install_bundle  target: <absolute path to your checkout>
    ```
 
@@ -63,7 +63,7 @@ ctx.tools.register({
 
 它会走一遍每个已注册工具的 `parameters`，然后给出工具名、精确的 JSON 路径、被违反的规则，以及注册处的源码位置（这是 `language: en` 时的卡片；默认的 `bilingual` 会在同样的行下面再打一行中文）：
 
-```
+```text
 Found 1 tool schema(s) that would make the model request fail:
 - hf_download ← dsh-huggingface
   parameters.required: must be an array of property names (got true)
@@ -74,7 +74,7 @@ Found 1 tool schema(s) that would make the model request fail:
 
 被动路径完全不需要提示词。当请求真的失败时，`plugin_rescue_status` 会显示发生了什么、以及哪个会话负责修复：
 
-```
+```text
 Plugin rescue: 1 plugin(s) quarantined.
 Quarantined plugins (temporarily disabled because their tool schema is rejected by the model API):
 - dsh-huggingface: tools hf_download; reason: Invalid schema for function 'hf_download': true is not of type "array"
@@ -84,7 +84,7 @@ Quarantined plugins (temporarily disabled because their tool schema is rejected 
 ## 工具
 
 | 工具 | 做什么 | 关键参数 |
-|---|---|---|
+| --- | --- | --- |
 | `plugin_rescue_diagnose` | 只读检查每个已注册工具的 schema。报告必然被拒的项，附 JSON 路径、归属包和 `file:line`。从不改变任何东西。 | `includeSuspect`（同时列出 `anyOf`/`$ref` 这类可疑项）、`limit`（1–60，默认 20） |
 | `plugin_rescue_status` | 现在隔离了什么、为什么、哪个会话负责修复，外加最近的故障记录和状态文件路径。 | `includeIncidents`（默认 true）、`limit`（1–30，默认 12） |
 | `plugin_rescue_restore` | 重新启用一个被隔离的插件，等它回来，重扫它的工具，schema 仍然非法就再次隔离。这一步是复验，不是人情。 | `bundle`（包名，必填） |
@@ -96,7 +96,7 @@ Quarantined plugins (temporarily disabled because their tool schema is rejected 
 所有键都是可选的，写在 profile 的 `cordis.patch.yml` 里这一行的 `config` 下。同 id 的行会整体替换 `config` 对象，所以想保留哪个字段就要重新写一遍。
 
 | 键 | 默认值 | 含义 |
-|---|---|---|
+| --- | --- | --- |
 | `enabled` | `true` | 总开关。`false` 时工具仍然注册，但所有监视器都关掉。 |
 | `scanTools` | `true` | 工具集合变化时校验工具 schema（外加周期性重扫）。 |
 | `quarantineOnDetect` | **`false`** | `false`：只检查、只报告——从不停用。`true`：schema 确定非法时，同时停用出问题的插件。 |
@@ -166,7 +166,7 @@ Quarantined plugins (temporarily disabled because their tool schema is rejected 
 
 文件职责：
 
-```
+```text
 index.js            插件入口：两个监视器、四层、三个工具
 lib/schema.js       纯 JSON Schema 检查 + 机械修复（不访问 Host）
 lib/classify.js     provider 报错文本 → 结构化故障记录

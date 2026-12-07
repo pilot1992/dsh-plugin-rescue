@@ -37,7 +37,7 @@ The model API then answers `Invalid schema for function 'hf_download': true is n
 
 1. From a local checkout, with the plugin manager tool:
 
-   ```
+   ```text
    plugin_manager  action: install_bundle  target: <absolute path to your checkout>
    ```
 
@@ -59,7 +59,7 @@ Ask the agent to check the current state of the tool registry:
 
 It walks every registered tool's `parameters` and answers with the tool name, the exact JSON path, the rule that is broken, and the source location of the registration (this is the card in `language: en`; the default `bilingual` prints the same lines with Chinese underneath):
 
-```
+```text
 Found 1 tool schema(s) that would make the model request fail:
 - hf_download ← dsh-huggingface
   parameters.required: must be an array of property names (got true)
@@ -70,7 +70,7 @@ From there, with auto-quarantine on, the plugin would have been switched off aut
 
 The reactive path needs no prompt at all. When a request does fail, `plugin_rescue_status` shows what happened and which session owns the repair:
 
-```
+```text
 Plugin rescue: 1 plugin(s) quarantined.
 Quarantined plugins (temporarily disabled because their tool schema is rejected by the model API):
 - dsh-huggingface: tools hf_download; reason: Invalid schema for function 'hf_download': true is not of type "array"
@@ -80,7 +80,7 @@ Quarantined plugins (temporarily disabled because their tool schema is rejected 
 ## Tools
 
 | Tool | What it does | Key parameters |
-|---|---|---|
+| --- | --- | --- |
 | `plugin_rescue_diagnose` | Read-only inspection of every registered tool schema. Reports certain rejections with their JSON path, the owning package, and `file:line`. Never disables anything. | `includeSuspect` (also list `anyOf`/`$ref`-style suspects), `limit` (1–60, default 20) |
 | `plugin_rescue_status` | What is quarantined, why, which session owns the repair, plus the most recent incidents and the state file path. | `includeIncidents` (default true), `limit` (1–30, default 12) |
 | `plugin_rescue_restore` | Re-enables a quarantined plugin, waits for it to come back, re-scans its tools, and quarantines it again if the schema is still invalid. This is the verification step, not a courtesy. | `bundle` (package name, required) |
@@ -92,7 +92,7 @@ A fourth, non-tool surface: while anything is quarantined, a `systemPrompt` sect
 All keys are optional and live in the row's `config` in your profile's `cordis.patch.yml`. A same-id row replaces the whole `config` object, so restate any field you want to keep.
 
 | Key | Default | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `enabled` | `true` | Master switch. `false` keeps the tools registered but turns every watcher off. |
 | `scanTools` | `true` | Validate tool schemas whenever the tool set changes (plus a periodic re-scan). |
 | `quarantineOnDetect` | **`false`** | `false`: inspect and report only — never disables. `true`: also disable the offending plugin when a schema is certainly invalid. |
@@ -162,7 +162,7 @@ Four layers, each one able to stand alone:
 
 File map:
 
-```
+```text
 index.js            Plugin entry: the two watchers, the four layers, the three tools
 lib/schema.js       Pure JSON Schema inspection + mechanical repair (no Host access)
 lib/classify.js     Provider error text → structured incident

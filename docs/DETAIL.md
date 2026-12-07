@@ -24,7 +24,7 @@ ctx.tools.register({
 
 模型 API 收到请求后回复：
 
-```
+```text
 Invalid schema for function 'hf_download': true is not of type "array"
 ```
 
@@ -32,7 +32,7 @@ Invalid schema for function 'hf_download': true is not of type "array"
 
 ## 四层防御
 
-```
+```text
 tools/change ──▶ 体检 ──▶ 必然非法？ ──是──▶ [quarantineOnDetect?]
                                                  ├─ 否（默认）──▶ 写记录 + 报告（不动插件）
                                                  └─ 是 ─────────▶ 定位插件 ──▶ 停用 ──▶ 开修复会话
@@ -44,8 +44,7 @@ agent/request-error ──▶ 解析错误 ──▶ 能定位？ ──是─�
 
 `tools/change` 每触发一次（任何插件注册/注销工具都会触发），把 `ctx.tools.schemas()` 和每个活 Agent 作用域里的 schema 过一遍。判定分两档：
 
-- **必然非法**（唯一有资格触发停用的一档）：`required` 不是字符串数组、`required` 指向未声明的属性、`properties` 不是对象、`items` 是元组、`type` 不在允许集合里、`enum` 不是非空标量数组、`additionalProperties` 不是布尔、`oneOf` 不足两分支、节点不是对象。
-  这些写法任何 JSON Schema 校验器都会拒绝，写错了就是写错了，不存在「某些提供方容忍」的余地。
+- **必然非法**（唯一有资格触发停用的一档）：`required` 不是字符串数组、`required` 指向未声明的属性、`properties` 不是对象、`items` 是元组、`type` 不在允许集合里、`enum` 不是非空标量数组、`additionalProperties` 不是布尔、`oneOf` 不足两分支、节点不是对象。这些写法任何 JSON Schema 校验器都会拒绝，写错了就是写错了，不存在「某些提供方容忍」的余地。
 - **可疑**（只报告）：`anyOf` / `$ref` / `not` / `definitions` 这类函数调用一般不支持、但个别提供方可能放行的键。只记一笔，不动手。
 
 **默认只报告**（`quarantineOnDetect: false`，1.1.0 起）：发现「必然非法」时只写一条事故记录并说明「自动隔离未开启，插件未被停用」，不动任何插件。要让它自动隔离，显式设 `quarantineOnDetect: true`。
@@ -58,7 +57,7 @@ DSH 里没有 tool→plugin 的映射关系可查：注册记录只有 `{ defini
 
 所以只能找证据：每个已装插件的源码里，工具名的注册写法是字面量。
 
-```
+```text
 lib/tools.js:421:      name: 'hf_download',
 ```
 
@@ -115,7 +114,7 @@ lib/tools.js:421:      name: 'hf_download',
 所以启动时（`lib/contract.js`）逐个探测一次，缺哪个就关掉用到它的那一项能力，并记一条可见日志 + 一条事故记录（`plugin_rescue_status` 里能看到）：
 
 | 缺失的契约 | 后果 |
-|---|---|
+| --- | --- |
 | `ctx.tools.schemas()` | 体检与 `plugin_rescue_diagnose` 关闭（诊断工具返回 `degraded: true`，而不是假装「没有问题」）；不启动任何扫描定时器 |
 | `ctx.on()` | 两个事件监听都不装，只剩定时扫描（若 schemas 也不可用则连定时扫描也没有） |
 | `sessionController.create()/prompt()` | 不开修复会话、不自动补一轮；其余照常（禁工具、停用仍可做） |
